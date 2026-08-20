@@ -5,7 +5,7 @@ package app.src.main.java.prak1.aldrich.homer;
 
 public class App {
     public String getGreeting() {
-        return "Hello World!";
+        return "Hello Jolvin!";
     }
 
     public static void main(String[] args) {
