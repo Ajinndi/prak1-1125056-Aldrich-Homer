@@ -3,12 +3,96 @@
  */
 package app.src.main.java.prak1.aldrich.homer;
 
-public class App {
-    public String getGreeting() {
-        return "Hello Jolvin!";
+class Menu {
+    String name;
+    double price;
+    String category;
+    static int totalMenu = 0;
+
+    public Menu(String name, double price, String category) {
+        this.name = name;
+        this.price = price;
+        this.category = category;
+
+        Menu.totalMenu++;
     }
 
+    void showMenu() {
+        System.out.println("Name: " + name);
+        System.out.println("Price: " + price);
+        System.out.println("Category: " + category);
+        System.out.println();
+    }
+
+    double discount(double percentage) {
+        return price - (price * percentage);
+    }
+
+    void changePrice(double newPrice) {
+        price = newPrice;
+    }
+}
+
+class Order {
+    int orderId;
+    int quantity;
+    String customerName;
+    Menu menu;
+
+    public Order(int orderId, String customerName, Menu menu, int quantity) {
+        this.orderId = orderId;
+        this.customerName = customerName;
+        this.menu = menu;
+        this.quantity = quantity;
+        orderId++;
+    }
+
+    double calculateTotal() {
+        return menu.price * quantity;
+    }
+
+    void showOrder() {
+        System.out.println(orderId + ".");
+        System.out.println("Nama Pelanggan: " + customerName);
+        System.out.println("Menu Pemesanan: " + menu.name);
+        System.out.println("Jumlah Pemesanan: " + quantity);
+        System.out.println("Total Pembayaran: " + quantity * menu.price);
+    }
+}
+
+public class App {
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        Menu menu1 = new Menu("Espresso", 20000, "Beverage");
+        Menu menu2 = new Menu("Croissant", 25000, "Food");
+        Menu menu3 = new Menu("Matcha", 22000, "Beverage");
+        Menu menu4 = new Menu("Sandwich", 30000, "Food");
+
+        System.out.println("=== CAFE MENU ===");
+        System.out.println();
+
+        menu1.showMenu();
+        menu2.showMenu();
+        menu3.showMenu();
+        menu4.showMenu();
+
+        
+        System.out.println("=== AFTER UPDATE ===");
+        System.out.println();
+        
+        System.out.println(menu1.name);
+        System.out.println("Original Price: Rp" + menu1.price);
+        menu1.price = menu1.discount(0.1);
+        System.out.println("Discount 10%: Rp" + menu1.price);
+        System.out.println();
+        menu2.changePrice(28000);
+        System.out.println(menu2.name);
+        System.out.println("New Price: Rp" + menu2.price);
+        System.out.println();
+        System.out.println("Jumlah total menu: " + Menu.totalMenu);
+        System.out.println();
+        System.out.println("=== TANTANGAN BONUS ===");
+
+        Order orderan = new Order(1, "Key", menu1, 2);
+        orderan.showOrder();
     }
 }
