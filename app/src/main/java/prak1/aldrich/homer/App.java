@@ -52,11 +52,11 @@ class Order {
     }
 
     void showOrder() {
-        System.out.println(orderId + ".");
+        System.out.println("Order ID: " + orderId);
         System.out.println("Nama Pelanggan: " + customerName);
         System.out.println("Menu Pemesanan: " + menu.name);
         System.out.println("Jumlah Pemesanan: " + quantity);
-        System.out.println("Total Pembayaran: " + quantity * menu.price);
+        System.out.println("Total Pembayaran: " + calculateTotal());
     }
 }
 
