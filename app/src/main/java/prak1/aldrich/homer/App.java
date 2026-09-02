@@ -6,6 +6,13 @@ package prak1.aldrich.homer;
 public class App {
     public String getGreeting() {
         return "Hello World!";
+<<<<<<< HEAD
+=======
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new App().getGreeting());
+>>>>>>> f4e059598a1cd77ceaa5a2c6cf297e28a490ed51
     }
 
     public static void main(String[] args) {
